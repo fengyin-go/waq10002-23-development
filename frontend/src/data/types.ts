@@ -5,7 +5,9 @@ export type EntryRow = {
   status: string
   pending: boolean
   abnormal: boolean
-  [field: string]: string | number | boolean
+  // 通用模块字段都是原始值；演练代核 / 交接回执等扩展模块会在行上挂
+  // 结构化的授权、签注与回执对象，因此索引值放宽为 unknown，由各领域层收窄。
+  [field: string]: unknown
 }
 
 export type ModuleMeta = {

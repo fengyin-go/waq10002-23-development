@@ -1,7 +1,10 @@
 import type { EntryRow } from './types'
+import { withScenarioRows } from './scenario-seed'
 
 // 示例数据：首次打开时播种，之后浏览器里的改动优先，重置才会回到这份。
-export const SEED_ROWS: Record<string, EntryRow[]> = {
+// 演练签到代核验收合成档（YL-Q061/JJ-Q071、YL-Q062/JJ-Q062 及五份性能档）
+// 由 withScenarioRows 合并进 drill / turnover 两个模块。
+const BASE_SEED_ROWS: Record<string, EntryRow[]> = {
   "segment": [
     {
       "id": 1,
@@ -741,3 +744,5 @@ export const SEED_ROWS: Record<string, EntryRow[]> = {
     }
   ],
 }
+
+export const SEED_ROWS: Record<string, EntryRow[]> = withScenarioRows(BASE_SEED_ROWS)
